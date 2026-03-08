@@ -1,0 +1,91 @@
+// Game variables
+let player = {
+    x: 100,
+    y: 300,
+    speed: 5,
+    skullsCollected: 0
+};
+
+let rock = {
+    x: 0,
+    y: 300,
+    speed: 3
+};
+
+let skulls = [
+    {x:200,y:280, collected:false},
+    {x:350,y:260, collected:false},
+    {x:500,y:300, collected:false},
+    {x:650,y:250, collected:false},
+    {x:800,y:300, collected:false},
+    {x:950,y:280, collected:false},
+    {x:1100,y:260, collected:false},
+    {x:1250,y:300, collected:false}
+];
+
+let gameOver = false;
+let win = false;
+
+// Player movement
+function movePlayer(direction){
+    if(direction === "left"){
+        player.x -= player.speed;
+    }
+    if(direction === "right"){
+        player.x += player.speed;
+    }
+    if(direction === "jump"){
+        player.y -= 50;
+    }
+}
+
+// Rock chasing mechanic
+function moveRock(){
+    rock.x += rock.speed;
+}
+
+// Collect skulls
+function checkSkulls(){
+    skulls.forEach(skull => {
+        if(!skull.collected &&
+           Math.abs(player.x - skull.x) < 30 &&
+           Math.abs(player.y - skull.y) < 30){
+               
+            skull.collected = true;
+            player.skullsCollected += 1;
+
+            console.log("Gold Skull Collected!");
+        }
+    });
+}
+
+// Check lose condition
+function checkRock(){
+    if(Math.abs(player.x - rock.x) < 40){
+        gameOver = true;
+        console.log("The rock caught you!");
+    }
+}
+
+// Check win condition
+function checkWin(){
+    if(player.skullsCollected === 8){
+        win = true;
+        console.log("You escaped the cave!");
+    }
+}
+
+// Game loop
+function gameLoop(){
+    if(!gameOver && !win){
+
+        moveRock();
+        checkSkulls();
+        checkRock();
+        checkWin();
+
+        requestAnimationFrame(gameLoop);
+    }
+}
+
+gameLoop();
